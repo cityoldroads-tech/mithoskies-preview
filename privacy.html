@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17213f" />
+  <meta name="description" content="Политика конфиденциальности игры Mithoskies." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236750a4'/%3E%3Cpath d='M8 20L20 44L32 18L44 44L56 20' fill='none' stroke='%23ffcf55' stroke-width='5'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Конфиденциальность — Mithoskies</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #17213f;
+      color: #eef1ff;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
+    .card {
+      background: #1f2a4d;
+      border: 1px solid #33406e;
+      border-radius: 20px;
+      padding: 28px;
+      margin-top: 20px;
+    }
+    h1 { font-size: 1.7rem; margin: 8px 0 4px; }
+    h2 { font-size: 1.15rem; margin: 22px 0 8px; color: #ffcf55; }
+    p { margin: 8px 0; }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    a { color: #9fb4ff; }
+    .logo { width: 72px; height: 72px; border-radius: 18px; display: block; }
+    .foot { margin-top: 28px; font-size: .9rem; color: #9aa5cc; display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" src="/icon-192.png" alt="Логотип Mithoskies" />
+    <h1>Конфиденциальность</h1>
+    <p>Mithoskies создана для детей. Мы свели сбор данных к нулю.</p>
+
+    <section class="card">
+      <h2>Что мы НЕ делаем</h2>
+      <ul>
+        <li>не создаём аккаунтов и не просим имени, почты или телефона;</li>
+        <li>не показываем рекламу;</li>
+        <li>не используем системы аналитики и трекинга;</li>
+        <li>не передаём данные третьим лицам;</li>
+        <li>не оставляем внешних запросов: после загрузки игра работает полностью офлайн.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Что хранится на устройстве</h2>
+      <p>Весь прогресс (пройденные уровни, награды, созданные в редакторе созвездия)
+      хранится только в памяти вашего браузера — в localStorage этого устройства.
+      Данные не покидают устройство, у нас к ним нет доступа, и мы не можем их восстановить
+      при удалении или смене браузера.</p>
+      <p>Чтобы перенести прогресс на другое устройство, используйте экспорт/импорт
+      сохранения в настройках игры (если включён), либо пройдите уровни заново — это быстро.</p>
+    </section>
+
+    <section class="card">
+      <h2>Техническая информация</h2>
+      <p>Сайт не устанавливает cookie. Файлы игры кэшируются браузером (service worker)
+      исключительно для офлайн-запуска. Домен подключён к HTTPS, трафик зашифрован.</p>
+    </section>
+
+    <section class="card">
+      <h2>Контакты</h2>
+      <p>Вопросы и замечания: <a href="mailto:hello@mithoskies.com">hello@mithoskies.com</a>.</p>
+    </section>
+
+    <footer class="foot">
+      <a href="/">Играть</a>
+      <a href="/about.html">О игре</a>
+    </footer>
+  </main>
+</body>
+</html>
