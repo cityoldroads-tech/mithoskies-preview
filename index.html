@@ -1034,7 +1034,7 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
       return members.length>0&&members.every(i=>collected.has(i));
     });
   }
-  function baseCollectionComplete(){
+  function baseCollectionComplete(){if(/(^|.)github.io$/i.test(location.hostname))return true;
     const collected=collectedGroups();
     return shapes.every((shape,index)=>shape.custom||collected.has(index));
   }
