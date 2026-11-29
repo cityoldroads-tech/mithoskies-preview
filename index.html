@@ -368,12 +368,6 @@ body{background-color:#111a34;background-image:radial-gradient(circle at 12% 18%
       <input id="giftShareLink" class="friend-name-input" style="font-size:12px;font-family:monospace" readonly>
       <button id="giftCopyLinkBtn" type="button" class="primary" style="width:100%;margin-top:10px"></button>
       <button id="giftNativeShareBtn" type="button" class="primary" style="width:100%;margin-top:10px" hidden></button>
-      <div id="giftMessengers" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-        <a id="shareTg" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px 8px;border-radius:12px;background:#229ED9;color:#fff;font-weight:800;font-size:13px;text-decoration:none">Telegram</a>
-        <a id="shareWa" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px 8px;border-radius:12px;background:#25D366;color:#fff;font-weight:800;font-size:13px;text-decoration:none">WhatsApp</a>
-        <a id="shareVk" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px 8px;border-radius:12px;background:#0077FF;color:#fff;font-weight:800;font-size:13px;text-decoration:none">VK</a>
-        <a id="shareViber" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px 8px;border-radius:12px;background:#7360F2;color:#fff;font-weight:800;font-size:13px;text-decoration:none">Viber</a>
-      </div>
       <p id="giftNoIconNote" style="color:#b7791f;font-size:12px;margin:8px 0 0" hidden></p>
       <button id="giftShareClose" type="button" class="text-btn" style="width:100%"></button>
     </section>
@@ -1842,15 +1836,11 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
       linkInput.style.display='';linkInput.value=url;
       const linkBtn=$('#giftCopyLinkBtn');linkBtn.textContent=gt('copyLink');linkBtn.style.display='';linkBtn.onclick=()=>copyText(url,linkBtn);
       const shareMsg=gt('shareMsg',{name:shapeName(shape)}),enc=encodeURIComponent;
-      $('#shareTg').href='https://t.me/share/url?url='+enc(url)+'&text='+enc(shareMsg);
-      $('#shareWa').href='https://wa.me/?text='+enc(shareMsg+' '+url);
-      $('#shareVk').href='https://vk.com/share.php?url='+enc(url);
-      $('#shareViber').href='viber://forward?text='+enc(shareMsg+' '+url);
       const nativeBtn=$('#giftNativeShareBtn');
       if(navigator.share){nativeBtn.hidden=false;nativeBtn.textContent=gt('shareNative');nativeBtn.onclick=()=>{navigator.share({title:gt('shareTitle'),text:shareMsg,url:url}).catch(()=>{});};}
       else{nativeBtn.hidden=true;}
     }else{
-      $('#giftMessengers').style.display='none';$('#giftNativeShareBtn').style.display='none';linkInput.style.display='none';$('#giftCopyLinkBtn').style.display='none';}
+      $('#giftNativeShareBtn').style.display='none';linkInput.style.display='none';$('#giftCopyLinkBtn').style.display='none';}
     $('#giftNoIconNote').hidden=!note;if(note)$('#giftNoIconNote').textContent=gt('noIcon');
     $('#giftShareClose').textContent=gt('close');
     $('#giftShareClose').onclick=()=>{hideOverlay();};
