@@ -167,7 +167,7 @@ body{background-color:#111a34;background-image:radial-gradient(circle at 12% 18%
 .sky-map-play{position:relative;z-index:2;min-width:112px;min-height:44px;margin-top:12px;padding:9px 16px;border:1px solid rgba(226,196,255,.55);border-radius:14px;background:#e2c4ff;color:#2b2044;font:800 14px/1.2 ui-rounded,"Trebuchet MS",system-ui,sans-serif;cursor:pointer;pointer-events:auto;box-shadow:0 6px 18px rgba(5,8,25,.28);transition:transform .16s ease-out,background .16s ease-out}
 .sky-map-play:hover{background:#f0dfff;transform:translateY(-2px)}
 .sky-map-play:active{transform:translateY(0) scale(.98)}
-.sky-map-play:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
+.sky-map-play:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}.sky-map-constellation.sky-map-clickable{pointer-events:auto;cursor:pointer;transition:filter .15s ease-out}.sky-map-constellation.sky-map-clickable:hover{filter:brightness(1.15)}.sky-map-constellation.sky-map-clickable:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
 .level-cell.gift-level{border-color:rgba(128,105,189,.45)}
 
   
@@ -275,6 +275,16 @@ body{background-color:#111a34;background-image:radial-gradient(circle at 12% 18%
       <p class="kicker" data-i18n="mythKicker">Звёздная история</p><h2 id="constellationMythTitle"></h2>
       <div class="myth-facts"><section><h3 id="constellationMythOriginLabel">Кто и почему так назвал</h3><p id="constellationMythOrigin"></p></section><section><h3 id="constellationMythStoryLabel">Суть мифа</h3><p id="constellationMythStory"></p></section></div>
       <button id="constellationMythLevelsBtn" class="primary" type="button" data-i18n="showLevels">Показать уровни</button>
+    </section>
+    <section id="skyActionModal" class="modal" role="dialog" aria-modal="true" hidden>
+      <div class="result-badge" aria-hidden="true">✦</div>
+      <p class="kicker" id="skyActionKicker"></p>
+      <h2 id="skyActionTitle"></h2>
+      <div class="myth-book-art" style="max-width:170px;margin:0 auto 14px"><img id="skyActionImage" alt=""></div>
+      <button id="skyActionPlay" type="button" class="primary" style="width:100%"></button>
+      <button id="skyActionMyth" type="button" class="text-btn" style="width:100%"></button>
+      <button id="skyActionShare" type="button" class="text-btn" style="width:100%"></button>
+      <button id="skyActionClose" type="button" class="text-btn" style="width:100%"></button>
     </section>
     <section id="collectionModal" class="modal collection-modal" role="dialog" aria-modal="true" aria-labelledby="collectionTitle" hidden>
       <button id="closeCollectionBtn" class="modal-close" aria-label="Закрыть" data-i18n-aria="close">×</button><p class="kicker" data-i18n="collectionKicker">Звёздная коллекция</p><h2 id="collectionTitle" data-i18n="collectionTitle">Коллекция</h2><p data-i18n="collectionIntro">Собери все созвездия типа, чтобы открыть его карточку.</p><div id="collectionGrid" class="collection-grid"></div>
@@ -1118,7 +1128,7 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
     document.querySelectorAll('.dot').forEach((b,i)=>{if(level.points[i].target){b.classList.remove('hinted');void b.offsetWidth;b.classList.add('hinted');setTimeout(()=>b.classList.remove('hinted'),1500);}});
     $('#hintBtn').disabled=true;$('#boardMessage').textContent=t('hintUsed');tone(660,.12);tone(880,.18,'sine',.12);
   }
-  const modalIds=['resultModal','pauseModal','levelsModal','constellationMythModal','collectionModal','rewardModal','friendEditorModal','friendSuccessModal','skyMapModal','giftShareModal','giftInstallModal','giftPasteModal'];
+  const modalIds=['resultModal','pauseModal','levelsModal','constellationMythModal','collectionModal','rewardModal','friendEditorModal','friendSuccessModal','skyMapModal','skyActionModal','giftShareModal','giftInstallModal','giftPasteModal'];
   function notifyParentOverlay(open){
     if(window.parent!==window)window.parent.postMessage({type:'mithoskies:overlay-state',open},window.location.origin);
   }
@@ -1151,6 +1161,28 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
     $('#constellationMythStoryLabel').textContent=t(custom?'myMyth':'storyLabel');
     $('#constellationMythOrigin').textContent=myth.origin;$('#constellationMythStory').textContent=myth.story;
     showModal('constellationMythModal');
+  }
+  let skyActionGroup=null;
+  function openSkyAction(group,type){
+    const shape=shapes[group];if(!shape)return;
+    skyActionGroup=group;
+    $('#skyActionKicker').textContent=skyLabel(type);
+    $('#skyActionTitle').textContent=shapeName(shape);
+    $('#skyActionImage').src=shape.image;$('#skyActionImage').alt=shapeName(shape);
+    const playBtn=$('#skyActionPlay'),open=isLevelOpen(group*2);
+    const memoryIndex=group*2+1,completed=levelStars(levels[memoryIndex],memoryIndex)>0;
+    playBtn.textContent=t(completed?'replayGift':'playGift');
+    playBtn.hidden=!open;
+    playBtn.onclick=()=>{hideOverlay();startGame(group*2);};
+    $('#skyActionMyth').textContent=t('revealMyth');
+    $('#skyActionMyth').onclick=()=>{hideOverlay();openConstellationMyth(group);};
+    const shareBtn=$('#skyActionShare'),friendShape=save.friendShapes.find(s=>s.name===shape.name&&JSON.stringify(s.points)===JSON.stringify(shape.points));
+    shareBtn.textContent=gt('share');
+    shareBtn.hidden=!friendShape;
+    if(friendShape)shareBtn.onclick=()=>{hideOverlay();openGiftShare(friendShape);};
+    $('#skyActionClose').textContent=t('close');
+    $('#skyActionClose').onclick=()=>{hideOverlay();};
+    showModal('skyActionModal');
   }
   function openLevels(){
     const grid=$('#levelGrid');grid.innerHTML='';
@@ -1411,10 +1443,10 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
         const label=svgEl('text',{x:pts[0][0]-11,y:pts[0][1]-12,class:'sky-map-polaris-label','text-anchor':'end'});label.textContent=t('polaris');svg.append(label);
       }
       const label=document.createElement('h3');label.textContent=shapeName(shape);group.append(svg,label);
-      if(type==='friend'&&groupIndex>=0){
-        const memoryIndex=groupIndex*2+1,completed=levelStars(levels[memoryIndex],memoryIndex)>0;
-        const play=document.createElement('button');play.type='button';play.className='sky-map-play';play.textContent=t(completed?'replayGift':'playGift');
-        play.setAttribute('aria-label',t('playGiftAria',{name:shapeName(shape)}));play.onclick=()=>startGame(groupIndex*2);group.append(play);
+      if(groupIndex>=0){group.classList.add('sky-map-clickable');group.setAttribute('role','button');group.tabIndex=0;
+        group.setAttribute('aria-label',shapeName(shape));
+        group.onclick=()=>openSkyAction(groupIndex,type);
+        group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSkyAction(groupIndex,type);}};
       }
       canvas.append(group);
     });
