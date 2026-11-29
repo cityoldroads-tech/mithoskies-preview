@@ -1839,7 +1839,7 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
     $('#giftShareHint').textContent=gt('linkHint');
     const linkInput=$('#giftShareLink');
     if(location.protocol.indexOf('http')===0){
-      const url=location.origin+location.pathname+'?gift='+code;
+      const url=location.origin+location.pathname+'gift.html?gift='+code;
       linkInput.style.display='';linkInput.value=url;
       const linkBtn=$('#giftCopyLinkBtn');linkBtn.textContent=gt('copyLink');linkBtn.style.display='';linkBtn.onclick=()=>copyText(url,linkBtn);
     }else{linkInput.style.display='none';$('#giftCopyLinkBtn').style.display='none';}

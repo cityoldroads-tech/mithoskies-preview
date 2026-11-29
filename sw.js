@@ -1,7 +1,7 @@
 /* Mithoskies service worker: offline-first для сайта-игры.
    Игра полностью самодостаточна (всё встроено в index.html), поэтому стратегия
    простая: кэшируем ответы same-origin и отдаём из кэша при обрыве сети. */
-const CACHE = "mithoskies-v10";
+const CACHE = "mithoskies-v11";
 const PRECACHE = ["/", "/index.html", "/about.html", "/privacy.html"];
 
 self.addEventListener("install", (event) => {
