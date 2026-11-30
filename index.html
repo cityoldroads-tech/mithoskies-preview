@@ -1129,6 +1129,7 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
   }
   let rewardQueue=[];
   function showResultModal(){
+    trackEvent('level_complete');
     const stars=Number(save.stars[levelIndex])||3,isFinal=levelIndex===campaignLevelCount()-1;
     showModal('resultModal');
     $('#resultBadge').innerHTML='<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>';$('#resultBadge').style.color='var(--success)';
@@ -1678,7 +1679,7 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
     const localShapes=shapes.filter(item=>!item.giftId),giftShapes=shapes.filter(item=>item.giftId);
     localShapes.push(shape);save.friendShapes.push(shape);
     shapes.splice(0,shapes.length,...localShapes,...giftShapes);levels=makeLevels();friendSavedGroup=localShapes.length-1;
-    save.unlocked=Math.max(save.unlocked,Math.min(campaignLevelCount(),friendSavedGroup*2+1));persist();friendDraft=null;friendDrag=null;updateStart();
+    save.unlocked=Math.max(save.unlocked,Math.min(campaignLevelCount(),friendSavedGroup*2+1));persist();trackEvent('editor_save');friendDraft=null;friendDrag=null;updateStart();
     $('#friendSuccessText').textContent=t('friendSuccessText',{name});
     showModal('friendSuccessModal');
   }
@@ -1863,6 +1864,9 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
     pt:{share:'Enviar a um amigo',shareKicker:'Presente para um amigo',shareTitle:'Tua constela\u00e7\u00e3o est\u00e1 pronta',codeHint:'Envia o c\u00f3digo como quiseres. Teu amigo toca em \u00abInserir c\u00f3digo\u00bb no ecr\u00e3 inicial e cola-o.',copyCode:'Copiar c\u00f3digo',copied:'Copiado!',linkHint:'Envia o link a um amigo — a constelação instala-se sozinha:',copyLink:'Copiar link',close:'Fechar',noIcon:'O ícone não coube no link — teu amigo pode adicioná-lo no editor.',incoming:'Um presente de constela\u00e7\u00e3o para ti',installAsk:'Instalar no teu C\u00e9u de amigos?',install:'Instalar',cancel:'Cancelar',editorHint:'Junta todos os céus do jogo para desbloquear o editor e criar a tua própria constelação para oferecer aos amigos.',shareMsg:'Ofereceram-te a constelação «{name}» no Mithoskies!',shareNative:'Partilhar…',paste:'Inserir c\u00f3digo',pasteTitle:'Constela\u00e7\u00e3o por c\u00f3digo',pasteHint:'Cola o c\u00f3digo que teu amigo enviou:',pastePh:'C\u00f3digo da constela\u00e7\u00e3o\u2026',installed:'\u00ab{name}\u00bb j\u00e1 est\u00e1 no teu C\u00e9u de amigos!',dup:'Esta constela\u00e7\u00e3o j\u00e1 est\u00e1 no teu C\u00e9u de amigos.',bad:'O c\u00f3digo n\u00e3o serve. Pede ao teu amigo para envi\u00e1-lo de novo.'}
   };
   const gt=(k,vars={})=>{const m=GIFT_UI[locale]||GIFT_UI.en;let s=(m[k]||GIFT_UI.en[k]||k);return String(s).replace(/\{(\w+)\}/g,(_,n)=>vars[n]??'');};
+  function trackEvent(name){
+    try{fetch(location.origin+'/api/track?e='+encodeURIComponent(name),{method:'POST',keepalive:true}).catch(()=>{});}catch(_){}
+  }
   function encodeGiftCode(shape){
     if(!shape)return '';
     const pack={v:1,n:shape.name,p:shape.points,e:shape.edges,r:[shape.variants[3],shape.variants[4]],m:shape.myth||'',a:shape.about||''};
@@ -1893,7 +1897,7 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
     if(save.friendShapes.some(s=>JSON.stringify([s.name,s.points])===key))return 'dup';
     const localShapes=shapes.filter(s=>!s.giftId),giftShapes=shapes.filter(s=>s.giftId);
     localShapes.push(shape);save.friendShapes.push(shape);
-    shapes.splice(0,shapes.length,...localShapes,...giftShapes);levels=makeLevels();persist();updateStart();
+    shapes.splice(0,shapes.length,...localShapes,...giftShapes);levels=makeLevels();persist();trackEvent('gift_install');updateStart();
     return 'ok';
   }
   function copyText(text,btn,label){
@@ -1904,7 +1908,7 @@ Object.assign(window.MITHOSKIES_I18N.pt,{starNames:{'Дубхе':'Dubhe','Мер
   function openGiftShare(shape){
     if(!shape)shape=save.friendShapes[save.friendShapes.length-1];
     if(!shape)return;
-    const {code,note}=encodeGiftCode(shape);
+    const {code,note}=encodeGiftCode(shape);trackEvent('gift_send');
     $('#giftShareKicker').textContent=gt('shareKicker');
     $('#giftShareTitle').textContent=gt('shareTitle');
     $('#giftShareHint').textContent=gt('linkHint');
