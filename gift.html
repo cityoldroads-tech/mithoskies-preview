@@ -35,7 +35,7 @@
   </div>
   <script>
     (function () {
-      var code = new URLSearchParams(location.search).get('gift') || '';
+      var m = location.search.match(/[?&]gift=([^&]+)/); var code = m ? decodeURIComponent(m[1]) : '';
       var target = './?gift=' + encodeURIComponent(code);
       document.getElementById('fallback').href = target;
       location.replace(target);
